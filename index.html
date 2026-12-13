@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP1 SCADA WinCC — Préparation Complète & Guide Interactif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #070b14;
+            --bg-secondary: #0f172a;
+            --bg-card: #131c31;
+            --bg-card-hover: #192540;
+            --border-color: #1e293b;
+            --accent-cyan: #38bdf8;
+            --accent-violet: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 26%, rgba(129, 140, 248, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.04) 0%, transparent 50%);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: var(--text-primary);
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+            color: #070b14;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.09);
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.25rem;
+            margin-bottom: 2.25rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-emerald));
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .tag.violet {
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--accent-violet);
+            border-color: rgba(129, 140, 248, 0.25);
+        }
+
+        .tag.emerald {
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--accent-emerald);
+            border-color: rgba(52, 211, 153, 0.25);
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 3vw, 2.08rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(to right, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 880px;
+            font-size: 0.98rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 2.75rem 0 1.25rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid var(--border-color);
+            scroll-margin-top: 85px;
+        }
+
+        .section-title {
+            font-size: 1.38rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .step-num {
+            background: rgba(129, 140, 248, 0.16);
+            color: var(--accent-violet);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            padding: 0.2rem 0.58rem;
+            border-radius: 6px;
+        }
+
+        /* Interactive WinCC Explorer */
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: 365px 1fr;
+            gap: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (max-width: 880px) {
+            .explorer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tree-panel {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.83rem;
+        }
+
+        .tree-header {
+            color: var(--text-muted);
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tree-item {
+            padding: 0.52rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            transition: all 0.15s;
+            margin-bottom: 0.22rem;
+            user-select: none;
+        }
+
+        .tree-item:hover {
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--text-primary);
+        }
+
+        .tree-item.active {
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent-cyan);
+            border-left: 3px solid var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .indent-1 { margin-left: 0.95rem; }
+        .indent-2 { margin-left: 1.9rem; }
+        .indent-3 { margin-left: 2.75rem; }
+
+        .inspector-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .inspector-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.45rem;
+            font-family: var(--font-mono);
+        }
+
+        .inspector-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .inspector-why {
+            background: rgba(129, 140, 248, 0.08);
+            border: 1px solid rgba(129, 140, 248, 0.22);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+
+        .param-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.83rem;
+        }
+
+        .param-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.42rem 0;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+            flex-wrap: wrap;
+        }
+
+        .param-row:last-child {
+            border-bottom: none;
+        }
+
+        .param-key { color: var(--text-muted); }
+        .param-val { color: var(--accent-emerald); font-weight: 600; text-align: right; }
+
+        /* Cards & Deep Rationale Blocks */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.45rem;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        .card h3 {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 2.05rem;
+            margin-bottom: 0.78rem;
+            font-size: 0.91rem;
+            color: var(--text-secondary);
+        }
+
+        .step-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0.15rem;
+            width: 1.35rem;
+            height: 1.35rem;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-cyan);
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+        }
+
+        .rationale-box {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 1.25rem 1.4rem;
+            margin: 1.25rem 0 1.5rem;
+        }
+
+        .rationale-box h4 {
+            color: var(--accent-cyan);
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .rationale-list {
+            list-style: disc;
+            padding-left: 1.3rem;
+            color: var(--text-secondary);
+            font-size: 0.91rem;
+        }
+
+        .rationale-list li {
+            margin-bottom: 0.55rem;
+        }
+
+        .rationale-list li strong {
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--accent-cyan);
+            padding: 0.14rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.84em;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .callout {
+            background: rgba(251, 191, 36, 0.08);
+            border-left: 4px solid var(--accent-amber);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            font-size: 0.9rem;
+            color: #fde68a;
+        }
+
+        .callout.danger {
+            background: rgba(251, 113, 133, 0.08);
+            border-left-color: var(--accent-rose);
+            color: #fecdd3;
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 1rem 0 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.87rem;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--accent-cyan);
+            font-weight: 600;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.78rem 1rem;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(56, 189, 248, 0.04);
+        }
+
+        .badge-group {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.77rem;
+            background: rgba(129, 140, 248, 0.15);
+            color: var(--accent-violet);
+            white-space: nowrap;
+        }
+
+        .badge-addr {
+            font-family: var(--font-mono);
+            color: var(--accent-emerald);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .checklist-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-top: 2.5rem;
+            scroll-margin-top: 85px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-primary);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 0.75rem 0 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.68rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+            user-select: none;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .check-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .check-item input[type="checkbox"] {
+            margin-top: 0.22rem;
+            accent-color: var(--accent-cyan);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .check-item.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .reset-btn {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.32rem 0.78rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="brand">
+            <span class="brand-badge">SCADA • WINCC</span>
+            <span>TP1 : PosteDeCommande</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#explorer">Arborescence</a>
+            <a href="#ex1">Ex 1 : Projet &amp; MPI</a>
+            <a href="#ex2">Ex 2 : Process</a>
+            <a href="#ex3">Ex 3 : Infos Système</a>
+            <a href="#ex4">Ex 4 : Internes</a>
+            <a href="#comparatif">Synthèse</a>
+            <a href="#checklist">Checklist</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="meta-tags">
+            <span class="tag">USTHB • Master 2 FGE</span>
+            <span class="tag violet">Automatisme &amp; Supervision Industrielle</span>
+            <span class="tag emerald">SIMATIC WinCC Explorer • S7-300 / MPI</span>
+        </div>
+        <h1>Préparation Complète TP1 — Architecture, Liaison MPI &amp; Variables sous SIMATIC WinCC</h1>
+        <p>
+            Analyse détaillée et guide interactif couvrant l'intégralité des 4 exercices du TP1 (<code>PosteDeCommande</code>). Chaque étape, réglage, type de données et adresse mémoire S7 y est expliqué à la fois sur le plan pratique (<strong>quoi configurer</strong>) et théorique/industriel (<strong>pourquoi cette exigence existe</strong>).
+        </p>
+    </section>
+
+    <!-- INTERACTIVE WINCC EXPLORER -->
+    <section id="explorer">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">SIM</span> Explorateur Interactif WinCC Explorer</h2>
+            <span style="font-size: 0.82rem; color: var(--text-muted);">Cliquez sur un nœud pour consulter les paramètres et la justification technique</span>
+        </div>
+
+        <div class="explorer-grid">
+            <div class="tree-panel" role="tree" aria-label="Arborescence WinCC Explorer">
+                <div class="tree-header">Arborescence Projet WinCC</div>
+                <div class="tree-item active" role="treeitem" tabindex="0" onclick="selectNode('projet', this)">📁 PosteDeCommande</div>
+                <div class="tree-item indent-1" role="treeitem" tabindex="0" onclick="selectNode('ordinateur', this)">🖥️ Ordinateur (HMI)</div>
+                <div class="tree-item indent-1" role="treeitem" tabindex="0" onclick="selectNode('stock', this)">🏷️ Stock de variables</div>
+                <div class="tree-item indent-2" role="treeitem" tabindex="0" onclick="selectNode('internes', this)">📦 Variables internes</div>
+                <div class="tree-item indent-2" role="treeitem" tabindex="0" onclick="selectNode('s7suite', this)">🔌 SIMATIC S7 PROTOCOL SUITE</div>
+                <div class="tree-item indent-3" role="treeitem" tabindex="0" onclick="selectNode('mpi', this)">🔗 MPI → S7_300_a_WinCC</div>
+                <div class="tree-item indent-2" role="treeitem" tabindex="0" onclick="selectNode('sysinfo', this)">📊 SYSTEM INFO → Systeminfo</div>
+            </div>
+
+            <div class="inspector-panel" id="inspector" aria-live="polite">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCICE 1 -->
+    <section id="ex1">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">EX 1</span> Création du projet <code>PosteDeCommande</code> &amp; Liaison API (MPI)</h2>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>1. Création &amp; Propriétés du Projet</h3>
+                <ol class="step-list">
+                    <li>Ouvrir <strong>WinCC Explorer</strong> → <code>Fichier &gt; Nouveau</code> → choisir <strong>Projet monoposte</strong>.</li>
+                    <li>Saisir le nom du projet : <code>PosteDeCommande</code> (casse exacte respectée).</li>
+                    <li>Saisir le chemin du projet : <code>D:\Entrainement\WINCC5</code>.</li>
+                    <li>Clic droit sur <code>PosteDeCommande</code> → <strong>Propriétés</strong> : renseigner l'auteur des modifications.</li>
+                    <li>Dans <strong>Cycles de rafraîchissement</strong> : régler <code>Cycle utilisateur 1</code> sur <strong>15 sec</strong> (saisir <code>15000</code> ms).</li>
+                    <li>Double-clic sur <strong>Ordinateur</strong> → onglet <code>Graphics Runtime</code> → cocher <strong>Plein écran</strong>.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>2. Interface PG/PC, Pilote S7 &amp; Liaison MPI</h3>
+                <ol class="step-list">
+                    <li>Vérifier l'interface PG/PC Windows configurée sur la carte <code>CP5611 (MPI)</code>.</li>
+                    <li>Dans <strong>Stock de variables</strong>, vérifier/ajouter le pilote <code>SIMATIC S7 PROTOCOL SUITE</code>.</li>
+                    <li>Clic droit sur <strong>MPI</strong> → <code>Paramètres système</code> → onglet <strong>Unité</strong> → choisir <code>CP5611(MPI)</code>.</li>
+                    <li>Clic droit sur <strong>MPI</strong> → <code>Nouvelle liaison...</code> → nommer <code>S7_300_a_WinCC</code>.</li>
+                    <li>Cliquer sur <strong>Propriétés</strong> de la liaison et saisir les paramètres S7 (Station = 2, Segment = 0, Châssis = 0, Emplacement = 0, Ressource = 02).</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="rationale-box">
+            <h4>Pourquoi chaque étape et chaque paramètre de l'Exercice 1 sont exigés ?</h4>
+            <ul class="rationale-list">
+                <li><strong>Projet monoposte :</strong> Dans une architecture WinCC, un projet monoposte regroupe sur un unique PC le serveur de données temps réel, le moteur d'acquisition des pilotes et l'affichage opérateur, ce qui correspond parfaitement à un poste de commande local ou de TP.</li>
+                <li><strong>Chemin <code>D:\Entrainement\WINCC5</code> :</strong> Isoler les projets d'ingénierie sur un volume dédié (<code>D:\</code>) évite de saturer la partition système Windows (<code>C:\</code>) lorsque des archives de mesures (<code>Tag Logging</code>) et d'alarmes (<code>Alarm Logging</code>) s'accumulent.</li>
+                <li><strong>Auteur dans Propriétés du projet :</strong> Assure la traçabilité documentaire et l'identification de la personne ayant effectué les modifications lors des audits ou de l'édition de rapports.</li>
+                <li><strong><code>Cycle utilisateur 1</code> = <code>15000</code> ms (15 s) :</strong> Les cycles courts (250 ms – 1 s) sont réservés aux commandes ou mesures dynamiques ; un cycle utilisateur de 15 s permet de cadencer des tâches ou rafraîchissements moins urgents sans encombrer le bus MPI.</li>
+                <li><strong>Mode <code>Plein écran</code> dans <code>Graphics Runtime</code> :</strong> En exploitation industrielle, le plein écran masque l'environnement Windows et l'explorateur de projet afin d'éviter toute fermeture accidentelle ou manipulation non autorisée du poste opérateur.</li>
+                <li><strong>Carte <code>CP5611 (MPI)</code> &amp; Unité logique :</strong> La CP5611 est l'interface matérielle reliant le PC au bus RS-485 MPI (Multi-Point Interface) de l'automate S7-300 ; l'onglet <em>Unité</em> associe le canal logique WinCC à cette interface physique.</li>
+                <li><strong>Adresse de station = <code>2</code> :</strong> Sur un réseau MPI Siemens, l'adresse <code>0</code> est classiquement associée à la console de programmation (PG), l'adresse <code>1</code> à un pupitre opérateur, et l'adresse <code>2</code> à la CPU S7-300 (plage valide : 0 à 126).</li>
+                <li><strong>ID de segment = <code>0</code> &amp; Numéro de châssis = <code>0</code> :</strong> Indiquent une liaison directe sans traversée de routeur inter-segment et un adressage sur le châssis principal (Rack 0) de la CPU S7-300.</li>
+                <li><strong>N° d'emplacement (Slot) = <code>0</code> :</strong> Même si la CPU S7-300 occupe physiquement le slot 2 du châssis, WinCC impose <code>0</code> lorsqu'on communique via l'interface MPI <strong>intégrée</strong> de la CPU (le numéro de slot matériel ne s'applique qu'à un module CP externe).</li>
+                <li><strong>Ressource de liaison = <code>02</code> :</strong> Sélectionne une ressource de communication dédiée au poste opérateur/IHM sur la CPU S7-300 afin de ne pas entrer en collision avec les connexions PG (<code>01</code>).</li>
+            </ul>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre de liaison MPI</th>
+                        <th>Valeur à saisir</th>
+                        <th>Rôle dans l'échange S7-300 ↔ WinCC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nom de la liaison</strong></td>
+                        <td><code>S7_300_a_WinCC</code></td>
+                        <td>Nom logique de la connexion utilisé par toutes les variables de process S7</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Adresse de station</strong></td>
+                        <td><span class="badge-addr">2</span></td>
+                        <td>Adresse MPI de l'automate cible (AS) sur le réseau (plage admissible : 0...126)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ID de segment</strong></td>
+                        <td><span class="badge-addr">0</span></td>
+                        <td>Identifiant du segment réseau (0 = pas de routage vers un autre segment)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Numéro de châssis</strong></td>
+                        <td><span class="badge-addr">0</span></td>
+                        <td>Numéro du rack S7-300 contenant la CPU (Rack 0)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>N° d'emplacement</strong></td>
+                        <td><span class="badge-addr">0</span></td>
+                        <td>Toujours <code>0</code> pour l'interface MPI intégrée de la CPU</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ressource de liaison</strong></td>
+                        <td><span class="badge-addr">02</span></td>
+                        <td>Ressource de connexion OP/IHM sur l'automate S7-300</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout danger">
+            <strong>Règles de nommage dans WinCC (Casse &amp; Caractères interdits)</strong>
+            WinCC est <strong>sensible à la casse</strong> (majuscules et minuscules sont distinctes dans les noms de projets, groupes et variables). Les caractères suivants sont <strong>interdits</strong> : <code>. , ; : ! ? " ' + = / \ @ * [ ] { } &lt; &gt;</code> ainsi que l'<strong>espace</strong>. Préférez le tiret bas (<code>_</code>).
+        </div>
+    </section>
+
+    <!-- EXERCICE 2 -->
+    <section id="ex2">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">EX 2</span> Variables de Process &amp; Groupes de Variables</h2>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.94rem;">
+            Dans <code>Stock de variables &gt; SIMATIC S7 PROTOCOL SUITE &gt; MPI</code>, ouvrez la liaison <code>S7_300_a_WinCC</code>, créez les groupes de variables par clic droit → <code>Nouveau groupe</code>, puis créez les variables de process (clic droit sur le groupe → <code>Nouvelle variable</code>) avec leur type de données et leur adresse mémoire S7.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Groupe de variables</th>
+                        <th>Nom de la variable</th>
+                        <th>Type de données</th>
+                        <th>Adresse S7</th>
+                        <th>Pourquoi ce type &amp; cette adresse ?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge-group">Image_du_moteur</span></td>
+                        <td><code>P_ConsigneDeVitesse</code></td>
+                        <td>Valeur 16 bits signée</td>
+                        <td><span class="badge-addr">DB1.DBW0</span></td>
+                        <td>Mot de 16 bits (2 octets : DBB0–DBB1) dans <code>DB1</code> ; signé pour supporter valeurs négatives/positives ou mise à l'échelle.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Image_du_moteur</span></td>
+                        <td><code>P_VitesseReelle</code></td>
+                        <td>Valeur 16 bits signée</td>
+                        <td><span class="badge-addr">DB1.DBW18</span></td>
+                        <td>Mot de 16 bits signé à l'octet 18 de <code>DB1</code> pour recevoir la vitesse mesurée par l'API.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Image_du_moteur</span></td>
+                        <td><code>P_MarcheArret</code></td>
+                        <td>Variable binaire</td>
+                        <td><span class="badge-addr">DB1.DBX14.0</span></td>
+                        <td>Bit 0 de l'octet 14 de <code>DB1</code> ; 1 bit suffit pour un état/commande tout-ou-rien (0/1).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Image_du_moteur</span></td>
+                        <td><code>P_ConsigneDeSens</code></td>
+                        <td>Variable binaire</td>
+                        <td><span class="badge-addr">DB1.DBX14.1</span></td>
+                        <td>Bit 1 de l'octet 14 de <code>DB1</code> pour commander le sens de rotation (2 états logiques).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Installation_de_remplissage</span></td>
+                        <td><code>Niv_Cuve1_IB0</code><br><small>(ou <code>Niv_Cuve1_EB0</code>)</small></td>
+                        <td>Valeur 8 bits non signée</td>
+                        <td><span class="badge-addr">DB100.DBB0</span></td>
+                        <td>Octet (<code>DBB0</code>) de <code>DB100</code> (0–255), adapté à un niveau/octet d'entrée image (<code>IB0</code> / <code>EB0</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Installation_de_remplissage</span></td>
+                        <td><code>Niv_Cuve2_QB5</code><br><small>(ou <code>Niv_Cuve2_AB5</code>)</small></td>
+                        <td>Valeur 8 bits non signée</td>
+                        <td><span class="badge-addr">DB100.DBB5</span></td>
+                        <td>Octet (<code>DBB5</code>) de <code>DB100</code> (0–255), associé à l'octet de sortie image (<code>QB5</code> / <code>AB5</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Evenements_d_alarme</span></td>
+                        <td><code>P_alarme0</code></td>
+                        <td>Variable binaire</td>
+                        <td><span class="badge-addr">DB1.DBX16.2</span></td>
+                        <td>Bit 2 de l'octet 16 de <code>DB1</code> pour représenter un événement/défaut binaire (0 ou 1).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Evenements_d_alarme</span></td>
+                        <td><code>P_alarme1</code></td>
+                        <td>Variable binaire</td>
+                        <td><span class="badge-addr">DB1.DBX20.2</span></td>
+                        <td>Bit 2 de l'octet 20 de <code>DB1</code> pour un second événement binaire d'alarme.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">Evenements_d_alarme</span></td>
+                        <td><code>P_alarme_analogique</code></td>
+                        <td>Valeur 16 bits non signée</td>
+                        <td><span class="badge-addr">DB1.DBW22</span></td>
+                        <td>Mot 16 bits non signé (0–65535) à l'octet 22 de <code>DB1</code> pour un mot d'alarme / seuil analogique.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="rationale-box">
+            <h4>Pourquoi organiser en groupes, utiliser DB1/DB100 et employer l'export Excel ?</h4>
+            <ul class="rationale-list">
+                <li><strong>Groupes de variables (<code>Image_du_moteur</code>, <code>Installation_de_remplissage</code>, <code>Evenements_d_alarme</code>) :</strong> Permettent de classer logiquement les tags selon leur fonction métier ou leur zone d'installation, facilitant la recherche, la maintenance et la liaison aux objets graphiques lors de la dynamisation. (Note : selon les pages du support de cours, le groupe <code>S_points_de_mesure</code> peut apparaître dans la liste des groupes ou sous le canal d'infos système).</li>
+                <li><strong>Blocs de données <code>DB1</code> et <code>DB100</code> :</strong> Dans un automate SIMATIC S7, les Data Blocks (<code>DB</code>) constituent la zone d'échange structurée et explicite entre le programme automate et la supervision WinCC.</li>
+                <li><strong>Syntaxe d'adressage S7 (<code>DBX</code>, <code>DBB</code>, <code>DBW</code>) :</strong> <code>DBX14.0</code> désigne un bit (octet 14, bit 0), <code>DBB0</code> désigne un octet (8 bits) et <code>DBW0</code> désigne un mot (16 bits = 2 octets). Adapter le type WinCC à la taille réelle évite les troncatures ou mauvaises interprétations de signe.</li>
+                <li><strong>Notation allemande vs internationale (<code>EB0</code>/<code>IB0</code>, <code>AB5</code>/<code>QB5</code>) :</strong> L'énoncé mentionne parfois les mnémoniques allemands (<code>E</code> = Eingänge / Entrées, <code>A</code> = Ausgänge / Sorties) et internationaux (<code>I</code> = Input, <code>Q</code> = Output), tandis que l'adresse réelle déclarée ici est dans <code>DB100</code> (<code>DB100.DBB0</code> et <code>DB100.DBB5</code>).</li>
+                <li><strong>Outil Excel <code>Tag Export Import</code> / Add-in :</strong> Créer manuellement de nombreuses variables est lent et source d'erreurs de frappe. L'exportation génère un tableau structuré modifiable dans Excel (y compris sur un poste sans WinCC), puis réimportable en masse.</li>
+            </ul>
+        </div>
+
+        <div class="callout">
+            <strong>Attention à la casse des noms entre les pages du PDF</strong>
+            Vérifiez toujours l'orthographe exacte demandée dans chaque exercice (par exemple : <code>Image_du_moteur</code>, <code>Installation_de_remplissage</code>, <code>Evenements_d_alarme</code>, <code>S_points_de_mesure</code>, <code>I_points_de_mesure</code>, <code>I_evenements_d_alarme</code>) car WinCC crée des entrées distinctes si la casse diffère.
+        </div>
+    </section>
+
+    <!-- EXERCICE 3 -->
+    <section id="ex3">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">EX 3</span> Canal d'Informations Système (<code>SYSTEM INFO</code>)</h2>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.94rem;">
+            Sous <code>Stock de variables &gt; SYSTEM INFO &gt; Systeminfo</code>, créez le groupe <code>S_points_de_mesure</code> et configurez les variables système via le bouton <strong>Sélectionner</strong> de la fenêtre <em>Propriétés - Variable</em> (qui ouvre la boîte de dialogue <em>Info système</em>).
+        </p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>1. <code>S_ChargeDeCPU</code></h3>
+                <ol class="step-list">
+                    <li>Nom : <code>S_ChargeDeCPU</code> dans le groupe <code>S_points_de_mesure</code>.</li>
+                    <li>Type de données : <strong>Nombre à virgule flottante 32 bits IEEE 754</strong> (longueur 4 octets).</li>
+                    <li>Cliquer sur <strong>Sélectionner</strong> → Fonction : <code>Charge de CPU</code>.</li>
+                    <li>Format : <code>Charge totale en %</code> ; Numéro de CPU : <code>0</code> ; Rafraîchir : <code>1</code> (seconde).</li>
+                    <li>Adresse générée : <code>F=11,0,3000,0_Total</code> (transtypage <code>FloatToFloat</code>).</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>2. <code>S_RAM_libre</code></h3>
+                <ol class="step-list">
+                    <li>Nom : <code>S_RAM_libre</code> dans le groupe <code>S_points_de_mesure</code>.</li>
+                    <li>Type de données : <strong>Nombre à virgule flottante 32 bits IEEE 754</strong> (longueur 4 octets).</li>
+                    <li>Cliquer sur <strong>Sélectionner</strong> → Fonction : <code>Mémoire centrale libre</code>.</li>
+                    <li>Format : <code>Libre en %</code> (parmi <em>Libre en Ko</em>, <em>Libre en %</em>, <em>Libre en octets</em>).</li>
+                    <li>Adresse générée : <code>F=13,1</code>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="rationale-box">
+            <h4>Pourquoi superviser la charge CPU et la RAM libre du PC dans un projet SCADA ?</h4>
+            <ul class="rationale-list">
+                <li><strong>Surveillance de la santé du poste opérateur :</strong> Un système SCADA n'est pas qu'une passerelle vers l'automate ; c'est une application critique tournant sur Windows. Si la CPU est saturée à 100 % ou si la RAM libre chute dangereusement, l'affichage des vues, les scripts et l'acquisition des alarmes peuvent subir des latences inacceptables.</li>
+                <li><strong>Type flottant 32 bits IEEE 754 :</strong> Les pourcentages d'utilisation CPU ou de mémoire disponible sont des grandeurs décimales continues (ex. <code>51.8 %</code>). Le format IEEE 754 sur 32 bits préserve la précision décimale.</li>
+                <li><strong>Rafraîchissement à 1 s sur la CPU :</strong> Offre un suivi réactif de la charge du processeur sans alourdir le système d'exploitation par un échantillonnage trop rapide.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- EXERCICE 4 -->
+    <section id="ex4">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">EX 4</span> Variables Internes &amp; Groupes de Variables</h2>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.94rem;">
+            Sous <code>Stock de variables &gt; Variables internes</code>, créez les groupes <code>I_points_de_mesure</code> et <code>I_evenements_d_alarme</code> par clic droit → <code>Nouveau groupe</code>, puis créez les variables internes associées.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Groupe (Variables internes)</th>
+                        <th>Nom de la variable</th>
+                        <th>Type de données</th>
+                        <th>Rôle fonctionnel &amp; justification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge-group">I_points_de_mesure</span></td>
+                        <td><code>Courbe_1</code></td>
+                        <td>Valeur 16 bits signée</td>
+                        <td>Variable locale (RAM PC) pour tester/afficher des courbes ou mesures signées sans dépendre de l'API.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">I_points_de_mesure</span></td>
+                        <td><code>IVar_Mes</code></td>
+                        <td>Valeur 16 bits signée</td>
+                        <td>Variable interne de mesure/simulation (plage 16 bits signée) utile pour les tests de vues et calculs locaux.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-group">I_evenements_d_alarme</span></td>
+                        <td><code>Evenement1</code></td>
+                        <td>Valeur 8 bits non signée</td>
+                        <td>Variable interne sur 8 bits non signés (0–255) pour simuler ou déclencher des événements/alarmes côté IHM.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="rationale-box">
+            <h4>Pourquoi utiliser des variables internes en plus des variables de process ?</h4>
+            <ul class="rationale-list">
+                <li><strong>Développement et test hors ligne / sans automate :</strong> Permettent de simuler des valeurs de mesure (<code>Courbe_1</code>, <code>IVar_Mes</code>) ou des événements d'alarme (<code>Evenement1</code>) et de dynamiser les objets graphiques même lorsque l'automate S7-300 est déconnecté ou en cours de programmation.</li>
+                <li><strong>Zéro trafic bus MPI :</strong> Comme elles résident uniquement dans la mémoire du PC WinCC, elles n'occupent aucun cycle de scrutation sur la liaison <code>S7_300_a_WinCC</code>.</li>
+                <li><strong>Calculs et états purement IHM :</strong> Idéales pour stocker des états d'interface, des résultats intermédiaires de scripts ou des valeurs de test avant de les relier à de véritables adresses automate.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- COMPARATIVE MATRIX -->
+    <section id="comparatif">
+        <div class="section-header">
+            <h2 class="section-title"><span class="step-num">SYN</span> Comparatif des 3 Familles de Variables</h2>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Variables de Process (Ex. 2)</th>
+                        <th>Infos Système (Ex. 3)</th>
+                        <th>Variables Internes (Ex. 4)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Emplacement dans l'arbre</strong></td>
+                        <td><code>SIMATIC S7 PROTOCOL SUITE &gt; MPI &gt; S7_300_a_WinCC</code></td>
+                        <td><code>SYSTEM INFO &gt; Systeminfo</code></td>
+                        <td><code>Variables internes</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Source des données</strong></td>
+                        <td>Mémoire de l'API S7-300 (<code>DB1</code>, <code>DB100</code>)</td>
+                        <td>Compteurs système du PC Windows</td>
+                        <td>Mémoire vive (RAM) locale de WinCC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trafic réseau MPI</strong></td>
+                        <td><strong>Oui</strong> (échanges cycliques / sur demande)</td>
+                        <td><strong>Non</strong> (lecture locale PC)</td>
+                        <td><strong>Non</strong> (aucune communication externe)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Finalité</strong></td>
+                        <td>Piloter et superviser le procédé réel</td>
+                        <td>Surveiller la charge CPU et la RAM du poste</td>
+                        <td>Simulation, calculs locaux, tests IHM/alarmes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CHECKLIST TP -->
+    <section id="checklist" class="checklist-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <h2 style="font-size: 1.2rem; font-weight: 700;">Checklist de Validation en Salle TP</h2>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span id="progress-text" style="font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 700;">0 / 9 (0%)</span>
+                <button type="button" class="reset-btn" onclick="resetChecklist()">Réinitialiser</button>
+            </div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="checklist-items">
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Projet monoposte <code>PosteDeCommande</code> créé dans <code>D:\Entrainement\WINCC5</code></span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Auteur renseigné et <code>Cycle utilisateur 1</code> réglé à <code>15000</code> ms (15 s)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Mode <strong>Plein écran</strong> activé dans <code>Ordinateur &gt; Graphics Runtime</code></span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Interface PG/PC vérifiée sur <code>CP5611 (MPI)</code> et unité logique MPI réglée sur <code>CP5611(MPI)</code></span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Liaison <code>S7_300_a_WinCC</code> créée avec Station = <code>2</code>, Segment = <code>0</code>, Châssis = <code>0</code>, Emplacement = <code>0</code>, Ressource = <code>02</code></span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Groupes et 9 variables de process configurés sur <code>DB1</code> et <code>DB100</code> avec les bons types de données</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Groupe <code>S_points_de_mesure</code> créé sous <code>Systeminfo</code> avec <code>S_ChargeDeCPU</code> et <code>S_RAM_libre</code> (Float 32 bits IEEE 754)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Groupes <code>I_points_de_mesure</code> (<code>Courbe_1</code>, <code>IVar_Mes</code>) et <code>I_evenements_d_alarme</code> (<code>Evenement1</code>) créés dans <code>Variables internes</code></span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span>Respect de la casse et absence de caractères interdits vérifiés sur tous les noms</span></label>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Préparation Complète TP1 SCADA • SIMATIC WinCC — USTHB Master 2 FGE
+</footer>
+
+<script>
+    const treeData = {
+        projet: {
+            title: "📁 Projet : PosteDeCommande",
+            desc: "Projet WinCC monoposte hébergeant la supervision locale, les variables et l'exécution graphique.",
+            why: "Le mode monoposte centralise l'IHM et la gestion des données sur une machine ; le dossier D:\\Entrainement\\WINCC5 sépare les données d'ingénierie du disque système.",
+            params: [
+                { k: "Type de projet", v: "Projet monoposte" },
+                { k: "Chemin", v: "D:\\Entrainement\\WINCC5" },
+                { k: "Cycle utilisateur 1", v: "15000 ms (15 sec)" },
+                { k: "Nommage", v: "Sensible à la casse, sans caractères interdits" }
+            ]
+        },
+        ordinateur: {
+            title: "🖥️ Ordinateur : Poste Opérateur HMI",
+            desc: "Définit les propriétés d'exécution du poste opérateur, notamment l'affichage Runtime.",
+            why: "Activer le mode Plein écran dans Graphics Runtime protège l'interface d'exploitation contre les accès accidentels au bureau ou aux menus d'édition.",
+            params: [
+                { k: "Graphics Runtime", v: "Plein écran activé" },
+                { k: "Carte PG/PC", v: "CP5611 (MPI)" },
+                { k: "Rôle", v: "Poste de commande local" }
+            ]
+        },
+        stock: {
+            title: "🏷️ Stock de variables (Tag Management)",
+            desc: "Point d'entrée unique pour organiser les variables internes, les pilotes de communication et les groupes.",
+            why: "Centraliser les variables par groupes et familles (Process, Système, Internes) facilite la dynamisation des vues et la maintenance ; l'outil Excel Tag Export Import accélère les créations massives.",
+            params: [
+                { k: "Variables de process", v: "9 variables (DB1 & DB100)" },
+                { k: "Variables système", v: "2 variables (CPU & RAM)" },
+                { k: "Variables internes", v: "3 variables (Courbe_1, IVar_Mes, Evenement1)" }
+            ]
+        },
+        internes: {
+            title: "📦 Variables internes (Mémoire PC)",
+            desc: "Variables résidant uniquement dans la RAM du PC WinCC, sans lien avec l'automate.",
+            why: "Permettent la simulation hors ligne, les tests de courbes/alarmes et les calculs locaux sans générer de trafic sur le bus MPI.",
+            params: [
+                { k: "I_points_de_mesure", v: "Courbe_1, IVar_Mes (16 bits signée)" },
+                { k: "I_evenements_d_alarme", v: "Evenement1 (8 bits non signée)" },
+                { k: "Trafic MPI", v: "Aucun" }
+            ]
+        },
+        s7suite: {
+            title: "🔌 SIMATIC S7 PROTOCOL SUITE",
+            desc: "Pilote de communication Siemens gérant l'échange de données avec les automates S7.",
+            why: "Fournit les couches protocolaires nécessaires pour dialoguer avec la CPU S7-300 via le canal MPI et lire/écrire dans DB1 et DB100.",
+            params: [
+                { k: "Sous-canal utilisé", v: "MPI" },
+                { k: "Unité logique", v: "CP5611(MPI)" },
+                { k: "Blocs S7 ciblés", v: "DB1 et DB100" }
+            ]
+        },
+        mpi: {
+            title: "🔗 Liaison MPI : S7_300_a_WinCC",
+            desc: "Définit la connexion logique entre WinCC et la station automate S7-300 sur le réseau MPI.",
+            why: "L'adresse de station 2 cible la CPU S7-300, le slot 0 correspond à l'interface MPI intégrée, et la ressource 02 réserve une connexion OP dédiée.",
+            params: [
+                { k: "Adresse de station / Segment", v: "2 / 0" },
+                { k: "Châssis / N° d'emplacement", v: "0 / 0 (interface intégrée)" },
+                { k: "Ressource de liaison", v: "02" },
+                { k: "Groupes process", v: "Image_du_moteur, Installation_de_remplissage, Evenements_d_alarme" }
+            ]
+        },
+        sysinfo: {
+            title: "📊 SYSTEM INFO → Systeminfo",
+            desc: "Canal d'informations système permettant de lire l'état matériel du PC de supervision.",
+            why: "Aider à diagnostiquer la charge processeur (S_ChargeDeCPU) et la mémoire disponible (S_RAM_libre) pour garantir la réactivité du poste WinCC.",
+            params: [
+                { k: "Groupe", v: "S_points_de_mesure" },
+                { k: "S_ChargeDeCPU", v: "Float 32-bit IEEE 754 • F=11,0,3000,0_Total" },
+                { k: "S_RAM_libre", v: "Float 32-bit IEEE 754 • F=13,1" }
+            ]
+        }
+    };
+
+    function selectNode(key, el) {
+        try {
+            document.querySelectorAll('.tree-item').forEach(item => item.classList.remove('active'));
+            if (el) el.classList.add('active');
+
+            const data = treeData[key];
+            if (!data) return;
+
+            const rowsHtml = data.params.map(p => `
+                <div class="param-row">
+                    <span class="param-key">${p.k}</span>
+                    <span class="param-val">${p.v}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('inspector').innerHTML = `
+                <div>
+                    <div class="inspector-title">${data.title}</div>
+                    <p class="inspector-desc">${data.desc}</p>
+                    <div class="inspector-why"><strong>Pourquoi :</strong> ${data.why}</div>
+                </div>
+                <div class="param-box">${rowsHtml}</div>
+            `;
+        } catch (err) {
+            console.error("Erreur lors de la sélection du nœud:", err);
+        }
+    }
+
+    function updateProgress() {
+        try {
+            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            let checked = 0;
+            const state = [];
+
+            checkboxes.forEach(cb => {
+                const label = cb.parentElement;
+                state.push(cb.checked);
+                if (cb.checked) {
+                    checked++;
+                    label.classList.add('completed');
+                } else {
+                    label.classList.remove('completed');
+                }
+            });
+
+            const total = checkboxes.length;
+            const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+            document.getElementById('progress-text').textContent = `${checked} / ${total} (${pct}%)`;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+
+            localStorage.setItem('tp1_wincc_full_checklist', JSON.stringify(state));
+        } catch (err) {
+            console.warn("Sauvegarde locale indisponible:", err);
+        }
+    }
+
+    function resetChecklist() {
+        document.querySelectorAll('#checklist-items input[type="checkbox"]').forEach(cb => cb.checked = false);
+        updateProgress();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.tree-item').forEach(item => {
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    item.click();
+                }
+            });
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem('tp1_wincc_full_checklist'));
+            if (Array.isArray(saved)) {
+                const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+                checkboxes.forEach((cb, idx) => {
+                    if (saved[idx]) cb.checked = true;
+                });
+            }
+        } catch (e) {
+            // Ignore storage errors
+        }
+
+        updateProgress();
+        selectNode('projet', document.querySelector('.tree-item'));
+    });
+</script>
+</body>
+</html>
